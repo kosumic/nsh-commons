@@ -4,14 +4,11 @@ Build an About screen for a Native Shell 0.8 Rust app. The crate provides the
 scrolling panel, app identity, branded resource rows and optional copy-link
 button. The host supplies its artwork, text, destinations and navigation.
 
-To extract the crate later, copy this entire directory and point the consuming
-app’s dependency at its new location. Both icons ship inside the crate.
-
-For an app in a sibling checkout, add the local dependency to Cargo.toml:
+Add the crate to your app’s Cargo.toml.
 
 ```toml
 [dependencies]
-nsh-about = { path = "../tradingVibe/crates/nsh-about" }
+nsh-about = { git = "https://github.com/kosumic/nsh-about", tag = "v0.1.0" }
 ```
 
 ```rust

@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2024"
 rust-version = "1.97"
 description = "Composable About screens for Native Shell apps"
-repository = "https://github.com/kosumic/tradingVibe"
+repository = "https://github.com/kosumic/nsh-about"
 
 [dependencies]
 base64 = "0.22"
