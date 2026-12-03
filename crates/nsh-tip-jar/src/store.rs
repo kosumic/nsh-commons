@@ -161,5 +161,11 @@ where
                 .accessibility_live_region(|| nsh_core::LiveRegion::Polite)
             },
         ));
-    section(labels.title, labels.description, load_product, body)
+    section(
+        labels.title,
+        labels.description,
+        load_product,
+        body,
+        nsh_base::theme,
+    )
 }

@@ -12,7 +12,7 @@ Add either component to your app independently.
 ```toml
 [dependencies]
 nsh-about = { git = "https://github.com/kosumic/nsh-commons", tag = "v0.3.0" }
-nsh-tip-jar = { git = "https://github.com/kosumic/nsh-commons", tag = "v0.3.0" }
+nsh-tip-jar = { git = "https://github.com/kosumic/nsh-commons", tag = "v0.3.1" }
 ```
 
 Run `cargo test --workspace --locked` to exercise the components. The workspace is [MIT licensed](LICENSE).

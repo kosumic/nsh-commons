@@ -4,7 +4,16 @@ A Native Shell 0.8 implementation of [Whip’s Tip Jar](https://github.com/kosum
 
 The section starts collapsed. Expanding it uses NSH’s native disclosure transition, which honors reduced motion. Wallet choices, their QR code and copy feedback update together. Store status changes are announced in place.
 
-## Wallet tips
+## Whip’s default wallet Tip Jar
+
+Mount `nsh_tip_jar::tip_jar()` for the featured Whip wallets, bundled brand marks, and Whip’s light and dark colors. USDC on Base is selected first. These presets receive tips at Whip’s own addresses.
+
+| Token | Network | Recipient |
+| --- | --- | --- |
+| USDC | Base | `0x5424bcf743D265BA8Ac4ACdE0d0A5DfC187eeB05` |
+| USDT | Solana | `59Nqb3jEvexJV7HAwHJDMrqnipaxhN7VJbJe7C7pz7uV` |
+
+## Custom wallet tips
 
 ```rust
 use nsh_tip_jar::{Destination, WalletLabels, wallet_tip_jar};

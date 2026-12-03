@@ -154,3 +154,34 @@ fn collapsing_during_checkout_keeps_the_pending_store_request() -> Result<(), St
     assert!(app.screen().enabled("role:button[Leave a $2 tip]")?);
     Ok(())
 }
+
+#[component]
+fn DefaultWallet() -> impl IntoElement {
+    tip_jar()
+}
+
+#[test]
+fn default_wallet_displays_and_copies_whips_recipient_for_each_network() -> Result<(), String> {
+    let mut app = Headless::start(EngineConfig::new(Root::of::<DefaultWallet>()))
+        .map_err(|e| e.to_string())?;
+    app.wait_for("role:button[Tip jar]")?;
+    app.press("role:button[Tip jar]")?;
+    for (network, address) in [
+        ("USDC on Base", "0x5424bcf743D265BA8Ac4ACdE0d0A5DfC187eeB05"),
+        (
+            "USDT on Solana",
+            "59Nqb3jEvexJV7HAwHJDMrqnipaxhN7VJbJe7C7pz7uV",
+        ),
+    ] {
+        if network == "USDT on Solana" {
+            app.press("role:radio[USDT · Solana]")?;
+        }
+        app.wait_for(network)?;
+        app.wait_for(address)?;
+        assert!(!app.shows("Copy requested."));
+        app.press("role:button[Copy wallet address]")?;
+        app.wait_for("Copy requested.")?;
+        assert_eq!(app.screen().clipboard(), Some(address));
+    }
+    Ok(())
+}

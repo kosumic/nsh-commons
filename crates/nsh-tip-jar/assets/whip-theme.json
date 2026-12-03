@@ -1,0 +1,15 @@
+{
+  "name": "Whip",
+  "cssVars": {
+    "light": {
+      "background": "#FFFFFF", "card": "#F6F8FA", "foreground": "#24292F",
+      "muted-foreground": "#57606A", "border": "#D0D7DE", "accent": "#EAEEF2",
+      "primary": "#0969DA", "primary-foreground": "#FFFFFF", "ring": "#0969DA"
+    },
+    "dark": {
+      "background": "#1A1B26", "card": "#24283B", "foreground": "#C0CAF5",
+      "muted-foreground": "#A9B1D6", "border": "#414868", "accent": "#292E42",
+      "primary": "#7AA2F7", "primary-foreground": "#16161E", "ring": "#7AA2F7"
+    }
+  }
+}
