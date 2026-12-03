@@ -21,8 +21,9 @@ pub const NSH_ABOUT_NOTICE: LicenseNotice = LicenseNotice {
     license: "MIT",
     attribution: "kosumic and nsh-about contributors",
     source: concat!(
-        "https://github.com/kosumic/nsh-about/tree/v",
-        env!("CARGO_PKG_VERSION")
+        "https://github.com/kosumic/nsh-commons/tree/v",
+        env!("CARGO_PKG_VERSION"),
+        "/crates/nsh-about"
     ),
     text: include_str!("../LICENSE"),
 };

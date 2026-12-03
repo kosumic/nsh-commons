@@ -1,13 +1,14 @@
-[package]
-name = "nsh-about"
-version = "0.2.0"
+[workspace]
+resolver = "3"
+members = ["crates/nsh-about", "crates/nsh-tip-jar"]
+
+[workspace.package]
+version = "0.3.0"
 edition = "2024"
 rust-version = "1.97"
 license = "MIT"
-description = "Composable About screens for Native Shell apps"
-repository = "https://github.com/kosumic/nsh-about"
+repository = "https://github.com/kosumic/nsh-commons"
 
-[dependencies]
-base64 = "0.22"
-nsh-core = { version = "=0.8.0", features = ["svg"] }
+[workspace.dependencies]
 nsh-base = { version = "=0.8.0", default-features = false }
+nsh-core = { version = "=0.8.0", features = ["svg"] }

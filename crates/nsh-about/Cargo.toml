@@ -1,0 +1,13 @@
+[package]
+name = "nsh-about"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Composable About screens for Native Shell apps"
+repository.workspace = true
+
+[dependencies]
+base64 = "0.22"
+nsh-core.workspace = true
+nsh-base.workspace = true
