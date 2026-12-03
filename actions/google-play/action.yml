@@ -1,0 +1,55 @@
+name: Submit a closed Google Play release
+description: Verify and upload a signed Android App Bundle and its R8 mapping.
+inputs:
+  bundle:
+    description: Path to the signed AAB
+    required: true
+  mapping:
+    description: Path to the matching R8 mapping
+    required: true
+  package:
+    description: Expected Android package name
+    required: true
+  build:
+    description: Expected version code
+    required: true
+  track:
+    description: Closed testing track ID
+    required: true
+  service-account-json:
+    description: Play publisher service account JSON
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Verify bundle, mapping and track
+      shell: bash
+      env:
+        BUNDLE: ${{ inputs.bundle }}
+        MAPPING: ${{ inputs.mapping }}
+        PACKAGE_ID: ${{ inputs.package }}
+        BUILD: ${{ inputs.build }}
+        TRACK: ${{ inputs.track }}
+      run: |
+        case "$TRACK" in
+          ''|production|beta|internal|internalsharing) echo 'A closed track ID is required.' >&2; exit 1 ;;
+        esac
+        tool=$(mktemp)
+        trap 'rm -f "$tool"' EXIT
+        curl -fsSL --retry 3 https://github.com/google/bundletool/releases/download/1.18.3/bundletool-all-1.18.3.jar -o "$tool"
+        echo "a099cfa1543f55593bc2ed16a70a7c67fe54b1747bb7301f37fdfd6d91028e29  $tool" | sha256sum -c
+        java -jar "$tool" validate --bundle="$BUNDLE"
+        manifest=(java -jar "$tool" dump manifest --bundle="$BUNDLE")
+        test "$("${manifest[@]}" --xpath=/manifest/@package)" = "$PACKAGE_ID"
+        test "$("${manifest[@]}" --xpath=/manifest/@android:versionCode)" = "$BUILD"
+        jarsigner -J-Duser.language=en -verify "$BUNDLE" | grep -Fx 'jar verified.'
+        grep -Fx '# compiler: R8' "$MAPPING"
+    - name: Submit bundle and mapping
+      uses: r0adkll/upload-google-play@e738b9dd8f2476ea806d921b64aacd24f34515a5 # v1
+      with:
+        serviceAccountJsonPlainText: ${{ inputs.service-account-json }}
+        packageName: ${{ inputs.package }}
+        releaseFiles: ${{ inputs.bundle }}
+        mappingFile: ${{ inputs.mapping }}
+        track: ${{ inputs.track }}
+        status: completed
