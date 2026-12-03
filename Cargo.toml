@@ -1,0 +1,12 @@
+[package]
+name = "nsh-about"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+description = "Composable About screens for Native Shell apps"
+repository = "https://github.com/kosumic/tradingVibe"
+
+[dependencies]
+base64 = "0.22"
+nsh-core = { version = "=0.8.0", features = ["svg"] }
+nsh-base = { version = "=0.8.0", default-features = false }
