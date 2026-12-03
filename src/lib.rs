@@ -72,3 +72,6 @@ pub fn identity(
         .child(caption(tagline).text_center())
         .child(caption(version).text_center())
 }
+
+mod licenses;
+pub use licenses::{LicenseNotice, NSH_ABOUT_NOTICE, licenses, licenses_entry};

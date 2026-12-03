@@ -8,7 +8,7 @@ Add the crate to your app’s Cargo.toml.
 
 ```toml
 [dependencies]
-nsh-about = { git = "https://github.com/kosumic/nsh-about", tag = "v0.1.0" }
+nsh-about = { git = "https://github.com/kosumic/nsh-about", tag = "v0.2.0" }
 ```
 
 ```rust
@@ -33,3 +33,15 @@ format feedback for the platform’s clipboard result.
 Enable the host’s `openUrl` capability for external links and `clipboard` for the
 copy button. Optional theme tokens `brand-ink`, `brand-on-ink` and `duration-fast`
 customize the badges and transitions.
+
+## Open-source licenses
+
+Add `licenses_entry(title, on_open)` to About and have your navigation open
+a page containing `licenses(notices, source_label)`. Each `LicenseNotice`
+supplies the project, license name, attribution, source URL and bundled full
+text. Project names must be unique within the list. The source label receives
+the project name for localization. Disclosures work offline, and the source
+links use the host’s `openUrl` capability.
+
+Include `NSH_ABOUT_NOTICE` in the list to show this crate’s own notice.
+nsh-about is distributed under the [MIT License](LICENSE).

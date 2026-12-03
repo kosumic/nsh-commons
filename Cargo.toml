@@ -1,8 +1,9 @@
 [package]
 name = "nsh-about"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 rust-version = "1.97"
+license = "MIT"
 description = "Composable About screens for Native Shell apps"
 repository = "https://github.com/kosumic/nsh-about"
 
