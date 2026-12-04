@@ -75,3 +75,6 @@ pub fn identity(
 
 mod licenses;
 pub use licenses::{LicenseNotice, NSH_ABOUT_NOTICE, licenses, licenses_entry};
+
+mod share;
+pub use share::{AppShare, QrError, ShareOutcome, ShareRequest, share_app};

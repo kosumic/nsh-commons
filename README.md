@@ -4,7 +4,7 @@ Reusable Rust components for Native Shell 0.8 apps.
 
 | Crate | Purpose |
 | --- | --- |
-| [nsh-about](crates/nsh-about) | About pages, project links, app identity and bundled open-source notices |
+| [nsh-about](crates/nsh-about) | About pages, project links, app identity, offline install QR codes, host-adapted sharing and bundled open-source notices |
 | [nsh-tip-jar](crates/nsh-tip-jar) | Wallet tips with selectable destinations and offline QR codes, or store tips using a host billing adapter |
 
 Add either component to your app independently.

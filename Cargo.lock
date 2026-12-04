@@ -1325,8 +1325,12 @@ name = "nsh-about"
 version = "0.3.0"
 dependencies = [
  "base64 0.22.1",
+ "futures-channel",
  "nsh-base",
  "nsh-core",
+ "nsh-engine",
+ "nsh-testing",
+ "qrcode",
 ]
 
 [[package]]

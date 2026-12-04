@@ -62,7 +62,7 @@ fn artwork(mark: Mark) -> AnyElement {
         .into_element()
 }
 
-fn duration() -> f32 {
+pub(super) fn duration() -> f32 {
     if reduce_motion() {
         0.0
     } else {
